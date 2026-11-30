@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chúc Mừng Sinh Nhật Ngọc - Tuổi 18 Rực Rỡ 🎂</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Google Fonts: Quicksand & Dancing Script cho nét chữ mềm mại, dễ thương -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Cấu hình Font chữ */
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #fdf2f8 0%, #fef9c3 48%, #ffe4e6 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            transition: background 1.2s ease;
+        }
+
+        /* Không gian rực rỡ sau khi nhấn vào bánh kem */
+        body.party-mode {
+            background: radial-gradient(circle at 50% 25%, #fff7ed 0%, #fce7f3 48%, #fbcfe8 100%);
+        }
+
+        .font-handwriting {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Vòng hào quang nền tạo chiều sâu trước & sau khi mở */
+        .ambient-aura {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(65px);
+            pointer-events: none;
+            z-index: 0;
+            transition: all 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .aura-top-left {
+            width: 320px;
+            height: 320px;
+            top: -80px;
+            left: -80px;
+            background: rgba(244, 114, 182, 0.24);
+        }
+
+        .aura-bottom-right {
+            width: 360px;
+            height: 360px;
+            bottom: -90px;
+            right: -90px;
+            background: rgba(251, 191, 36, 0.24);
+        }
+
+        body.party-mode .aura-top-left {
+            width: 440px;
+            height: 440px;
+            top: -60px;
+            left: -60px;
+            background: rgba(251, 113, 133, 0.36);
+        }
+
+        body.party-mode .aura-bottom-right {
+            width: 460px;
+            height: 460px;
+            bottom: -70px;
+            right: -70px;
+            background: rgba(250, 204, 21, 0.38);
+        }
+
+        /* Vầng sáng trung tâm tăng chiều sâu không gian */
+        .aura-center {
+            width: 520px;
+            height: 520px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.55) 0%, rgba(252, 231, 243, 0.15) 65%, rgba(255, 255, 255, 0) 100%);
+            opacity: 0.55;
+        }
+
+        body.party-mode .aura-center {
+            width: 760px;
+            height: 760px;
+            opacity: 0.95;
+            background: radial-gradient(circle, rgba(254, 240, 138, 0.42) 0%, rgba(249, 168, 212, 0.25) 55%, rgba(255, 255, 255, 0) 75%);
+        }
+
+        /* Lưới chấm pastel mờ làm nền trang trí */
+        .dot-grid-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image: radial-gradient(rgba(236, 72, 153, 0.15) 1.25px, transparent 1.25px);
+            background-size: 28px 28px;
+            opacity: 0.55;
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        body.party-mode .dot-grid-bg {
+            opacity: 0.85;
+            transform: scale(1.03);
+        }
+
+        /* Dải cờ tam giác treo trên đỉnh màn hình */
+        .bunting-row {
+            position: fixed;
+            top: -4px;
+            left: -4%;
+            width: 108%;
+            display: flex;
+            justify-content: space-around;
+            pointer-events: none;
+        }
+
+        .bunting-flag {
+            width: 0;
+            height: 0;
+            border-left: 22px solid transparent;
+            border-right: 22px solid transparent;
+            border-top: 34px solid;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.06));
+            transform-origin: top center;
+            animation: flagSwing 3.6s ease-in-out infinite;
+        }
+
+        @keyframes flagSwing {
+            0%, 100% { transform: rotate(-2.5deg); }
+            50% { transform: rotate(2.5deg); }
+        }
+
+        /* Dải ruy băng trang trí lượn nhẹ */
+        @keyframes ribbonDrift {
+            0%, 100% {
+                transform: translateY(0px) rotate(-12deg) scale(1);
+            }
+            50% {
+                transform: translateY(-16px) rotate(-6deg) scale(1.06);
+            }
+        }
+
+        .party-ribbon {
+            position: fixed;
+            pointer-events: none;
+            animation: ribbonDrift 5s ease-in-out infinite;
+        }
+
+        /* Lớp trang trí trước khi click & sau khi click */
+        .deco-layer {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            transition: opacity 0.9s ease, transform 0.9s ease;
+        }
+
+        #pre-click-decorations {
+            z-index: 0;
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        body.party-mode #pre-click-decorations {
+            opacity: 0;
+            transform: scale(1.06);
+        }
+
+        #background-decorations {
+            z-index: 0;
+            opacity: 0;
+            transform: scale(0.94);
+        }
+
+        body.party-mode #background-decorations {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Họa tiết bí mật trôi nhẹ trước khi mở bánh */
+        @keyframes mysteryFloat {
+            0%, 100% {
+                transform: translateY(0px) rotate(-4deg);
+            }
+            50% {
+                transform: translateY(-14px) rotate(4deg);
+            }
+        }
+
+        .mystery-item {
+            position: fixed;
+            pointer-events: none;
+            animation: mysteryFloat ease-in-out infinite;
+        }
+
+        /* Hiệu ứng ngọn lửa nến đung đưa */
+        @keyframes flicker {
+            0%, 100% {
+                transform: scale(1) rotate(-2deg);
+                opacity: 0.95;
+            }
+            25% {
+                transform: scale(1.05, 0.95) rotate(2deg);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(0.95, 1.05) rotate(-1deg);
+                opacity: 0.9;
+            }
+            75% {
+                transform: scale(1.02, 0.98) rotate(3deg);
+                opacity: 1;
+            }
+        }
+
+        .candle-flame {
+            transform-origin: center bottom;
+            animation: flicker 1.5s infinite ease-in-out;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .candle-flame.blown-out {
+            opacity: 0;
+            transform: scale(0);
+            animation: none;
+        }
+
+        /* Hiệu ứng khói bay lên khi thổi nến */
+        @keyframes smokeRise {
+            0% {
+                opacity: 0.8;
+                transform: translateY(0) scale(0.5);
+            }
+            50% {
+                opacity: 0.5;
+                transform: translateY(-20px) translateX(5px) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-45px) translateX(-5px) scale(1.5);
+            }
+        }
+
+        .smoke-puff {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .smoke-puff.active {
+            animation: smokeRise 2s ease-out forwards;
+        }
+
+        /* Hiệu ứng bánh kem nổi nhẹ */
+        @keyframes floatCake {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        .cake-container {
+            animation: floatCake 3.5s ease-in-out infinite;
+            transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+        }
+
+        .cake-container:hover {
+            filter: drop-shadow(0 15px 25px rgba(244, 114, 182, 0.35));
+        }
+
+        .cake-container.opened {
+            animation: none;
+            transform: scale(0.75) translateY(-10px);
+            margin-bottom: -20px;
+        }
+
+        /* Hiệu ứng bóng bay nền */
+        @keyframes floatBalloon {
+            0% {
+                transform: translateY(110vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-20vh) rotate(15deg);
+                opacity: 0;
+            }
+        }
+
+        .bg-balloon {
+            position: fixed;
+            bottom: -100px;
+            z-index: 0;
+            pointer-events: none;
+            animation: floatBalloon linear infinite;
+        }
+
+        /* Hiệu ứng hạt lấp lánh (Sparkles) */
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            animation: twinkle ease-in-out infinite;
+        }
+
+        /* Hiệu ứng mở thiệp chúc mừng */
+        .greeting-card {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transform: translateY(30px) scale(0.95);
+            transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .greeting-card.show {
+            max-height: 1500px;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Canvas pháo giấy */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        /* Hiệu ứng nhịp tim cho nút bấm */
+        @keyframes pulseSoft {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+        .btn-pulse {
+            animation: pulseSoft 2s infinite;
+        }
+
+        /* Hiệu ứng xuất hiện nối tiếp lúc mở đầu */
+        .seq-text {
+            transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .cake-reveal {
+            opacity: 0;
+            transform: translateY(25px) scale(0.92);
+            pointer-events: none;
+            transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .cake-reveal.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body class="text-gray-700 flex flex-col items-center justify-center p-4 sm:p-6 selection:bg-pink-200 selection:text-pink-900">
+
+    <!-- Nút Bật/Tắt Âm Thanh góc trên bên phải -->
+    <div class="fixed top-4 right-4 z-40">
+        <button 
+            id="mute-toggle-btn" 
+            type="button" 
+            aria-label="Bật hoặc tắt âm thanh"
+            class="w-11 h-11 rounded-full bg-white/85 hover:bg-white backdrop-blur-md border border-pink-200 shadow-md flex items-center justify-center text-pink-500 transition-all transform active:scale-90 cursor-pointer"
+            title="Bật/Tắt nhạc nền"
+        >
+            <span id="mute-icon" class="text-lg">🔊</span>
+        </button>
+    </div>
+
+    <!-- Canvas cho hiệu ứng pháo giấy & trái tim -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Nền trang trí: Lưới chấm, Vòng sáng & 2 lớp trang trí trước/sau khi mở bánh -->
+    <div class="dot-grid-bg" aria-hidden="true"></div>
+    <div class="ambient-aura aura-top-left" aria-hidden="true"></div>
+    <div class="ambient-aura aura-bottom-right" aria-hidden="true"></div>
+    <div class="ambient-aura aura-center" aria-hidden="true"></div>
+    <div id="pre-click-decorations" class="deco-layer" aria-hidden="true"></div>
+    <div id="background-decorations" class="deco-layer" aria-hidden="true"></div>
+
+    <!-- Container Chính -->
+    <main class="relative z-10 w-full max-w-xl mx-auto flex flex-col items-center justify-center my-auto">
+        
+        <!-- Tiêu đề mở đầu nối tiếp -->
+        <header id="intro-header" class="text-center mb-4 min-h-[110px] sm:min-h-[125px] flex flex-col items-center justify-center relative w-full">
+            <span id="special-badge" class="inline-block px-4 py-1.5 rounded-full bg-pink-100/80 text-pink-600 text-xs sm:text-sm font-semibold tracking-wider uppercase shadow-sm mb-3 backdrop-blur-sm border border-pink-200 opacity-0 transition-opacity duration-700">
+                ✨ Bí mật nhỏ ✨
+            </span>
+            
+            <div class="relative w-full flex items-center justify-center min-h-[60px] sm:min-h-[72px]">
+                <!-- Câu 1 -->
+                <h1 id="intro-text-1" class="seq-text w-full font-handwriting text-4xl sm:text-5xl md:text-6xl text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-rose-400 to-amber-500 drop-shadow-sm py-2 leading-tight opacity-0 translate-y-3">
+                    Hôm nay là ngày gì vậy ta!
+                </h1>
+                
+                <!-- Câu 2 -->
+                <h1 id="intro-text-2" class="seq-text hidden w-full font-handwriting text-4xl sm:text-5xl md:text-6xl text-transparent bg-clip-text bg-gradient-to-r from-rose-500 via-pink-500 to-amber-500 drop-shadow-sm py-2 leading-tight opacity-0 translate-y-3">
+                    Ngọc đoán thử xem?
+                </h1>
+            </div>
+        </header>
+
+        <!-- Khu vực Bánh Kem Tương Tác (Ẩn lúc đầu, hiện ra sau câu "Ngọc đoán thử xem?") -->
+        <div id="cake-wrapper" class="cake-reveal flex flex-col items-center justify-center w-full">
+            <div id="birthday-cake" class="cake-container relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center select-none" role="button" tabindex="0" aria-label="Chạm vào bánh kem để thổi nến">
+                <!-- SVG Bánh Kem Sinh Nhật Tuổi 18 Lung Linh -->
+                <svg viewBox="0 0 300 300" class="w-full h-full drop-shadow-xl overflow-visible">
+                    <defs>
+                        <!-- Gradient cho các tầng bánh -->
+                        <linearGradient id="cakeBase" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#fbcfe8" />
+                            <stop offset="50%" stop-color="#f9a8d4" />
+                            <stop offset="100%" stop-color="#f472b6" />
+                        </linearGradient>
+                        <linearGradient id="cakeTop" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#fde68a" />
+                            <stop offset="50%" stop-color="#fcd34d" />
+                            <stop offset="100%" stop-color="#fbbf24" />
+                        </linearGradient>
+                        <linearGradient id="creamGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#ffffff" />
+                            <stop offset="100%" stop-color="#fff1f2" />
+                        </linearGradient>
+                        <linearGradient id="flameGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+                            <stop offset="0%" stop-color="#f59e0b" />
+                            <stop offset="50%" stop-color="#fef08a" />
+                            <stop offset="100%" stop-color="#ffffff" />
+                        </linearGradient>
+                        <radialGradient id="glowGrad" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#fde047" stop-opacity="0.6" />
+                            <stop offset="100%" stop-color="#fde047" stop-opacity="0" />
+                        </radialGradient>
+                    </defs>
+
+                    <!-- Đĩa đựng bánh -->
+                    <ellipse cx="150" cy="255" rx="125" ry="22" fill="#e2e8f0" />
+                    <ellipse cx="150" cy="250" rx="120" ry="18" fill="#ffffff" stroke="#fbcfe8" stroke-width="2" />
+
+                    <!-- Tầng bánh dưới (Lớn) -->
+                    <path d="M 55 185 L 55 240 C 55 252, 245 252, 245 240 L 245 185 Z" fill="url(#cakeBase)" />
+                    <ellipse cx="150" cy="185" rx="95" ry="16" fill="#fce7f3" />
+                    
+                    <!-- Kem chảy tầng dưới -->
+                    <path d="M 55 185 C 55 198, 70 212, 80 202 C 90 192, 95 218, 110 215 C 125 212, 128 195, 142 205 C 156 215, 165 220, 178 205 C 190 190, 200 215, 215 208 C 230 201, 235 192, 245 195 L 245 185 C 245 175, 55 175, 55 185 Z" fill="url(#creamGrad)" />
+
+                    <!-- Hạt trang trí tầng dưới -->
+                    <circle cx="85" cy="228" r="4" fill="#fef08a" />
+                    <circle cx="118" cy="233" r="4" fill="#ffffff" />
+                    <circle cx="150" cy="235" r="4" fill="#fef08a" />
+                    <circle cx="182" cy="233" r="4" fill="#ffffff" />
+                    <circle cx="215" cy="228" r="4" fill="#fef08a" />
+
+                    <!-- Tầng bánh trên (Nhỏ hơn) -->
+                    <path d="M 80 130 L 80 180 C 80 190, 220 190, 220 180 L 220 130 Z" fill="#fbcfe8" />
+                    <ellipse cx="150" cy="130" rx="70" ry="13" fill="#fff1f2" />
+
+                    <!-- Kem chảy tầng trên -->
+                    <path d="M 80 130 C 80 142, 92 155, 102 146 C 112 137, 118 158, 132 154 C 146 150, 152 138, 165 148 C 178 158, 188 152, 198 144 C 208 136, 212 146, 220 142 L 220 130 C 220 120, 80 120, 80 130 Z" fill="url(#creamGrad)" />
+
+                    <!-- Quả dâu tây / Cherry trang trí trên mặt bánh -->
+                    <circle cx="105" cy="126" r="6" fill="#fb7185" />
+                    <circle cx="195" cy="126" r="6" fill="#fb7185" />
+                    <circle cx="150" cy="133" r="5" fill="#f43f5e" />
+
+                    <!-- Nến Số 1 (Bên trái) -->
+                    <g transform="translate(122, 72)">
+                        <!-- Thân nến số 1 -->
+                        <rect x="6" y="12" width="12" height="42" rx="4" fill="#ffffff" stroke="#f472b6" stroke-width="2.5" />
+                        <path d="M 2 20 L 10 12" stroke="#f472b6" stroke-width="4" stroke-linecap="round" />
+                        <!-- Sọc trang trí -->
+                        <line x1="6" y1="26" x2="18" y2="22" stroke="#fbcfe8" stroke-width="3" />
+                        <line x1="6" y1="38" x2="18" y2="34" stroke="#fbcfe8" stroke-width="3" />
+                        <!-- Bấc nến -->
+                        <line x1="12" y1="12" x2="12" y2="5" stroke="#78350f" stroke-width="2" stroke-linecap="round" />
+                        <!-- Hào quang lửa -->
+                        <circle cx="12" cy="-4" r="18" fill="url(#glowGrad)" class="candle-flame" />
+                        <!-- Ngọn lửa -->
+                        <path d="M 12 -16 C 18 -8, 18 2, 12 4 C 6 2, 6 -8, 12 -16 Z" fill="url(#flameGrad)" class="candle-flame" />
+                        <!-- Khói khi thổi tắt -->
+                        <circle cx="12" cy="2" r="4" fill="#cbd5e1" class="smoke-puff" />
+                        <circle cx="15" cy="-4" r="3" fill="#e2e8f0" class="smoke-puff" style="animation-delay: 0.2s;" />
+                    </g>
+
+                    <!-- Nến Số 8 (Bên phải) -->
+                    <g transform="translate(154, 72)">
+                        <!-- Thân nến số 8 -->
+                        <circle cx="12" cy="22" r="10" fill="#ffffff" stroke="#f472b6" stroke-width="2.5" />
+                        <circle cx="12" cy="41" r="12" fill="#ffffff" stroke="#f472b6" stroke-width="2.5" />
+                        <circle cx="12" cy="22" r="4" fill="#fff1f2" stroke="#f472b6" stroke-width="1.5" />
+                        <circle cx="12" cy="41" r="5" fill="#fff1f2" stroke="#f472b6" stroke-width="1.5" />
+                        <!-- Bấc nến -->
+                        <line x1="12" y1="12" x2="12" y2="5" stroke="#78350f" stroke-width="2" stroke-linecap="round" />
+                        <!-- Hào quang lửa -->
+                        <circle cx="12" cy="-4" r="18" fill="url(#glowGrad)" class="candle-flame" />
+                        <!-- Ngọn lửa -->
+                        <path d="M 12 -16 C 18 -8, 18 2, 12 4 C 6 2, 6 -8, 12 -16 Z" fill="url(#flameGrad)" class="candle-flame" />
+                        <!-- Khói khi thổi tắt -->
+                        <circle cx="12" cy="2" r="4" fill="#cbd5e1" class="smoke-puff" />
+                        <circle cx="9" cy="-4" r="3" fill="#e2e8f0" class="smoke-puff" style="animation-delay: 0.25s;" />
+                    </g>
+                </svg>
+            </div>
+
+            <!-- Dòng chữ hướng dẫn chạm vào bánh -->
+            <p id="instruction-text" class="mt-3 text-center text-pink-600 font-semibold text-base sm:text-lg bg-white/80 backdrop-blur-sm px-6 py-3 rounded-full shadow-md border border-pink-200 animate-bounce max-w-md">
+                Ngọc click vào chiếc bánh để biết hôm nay là ngày gì nhe!!
+            </p>
+        </div>
+
+        <!-- Tấm Thiệp Chúc Mừng (Ẩn lúc đầu, mở ra khi click bánh kem) -->
+        <section id="greeting-card" class="greeting-card w-full bg-white/85 backdrop-blur-md rounded-3xl shadow-xl border-2 border-pink-200/80 p-6 sm:p-8 mt-2 relative">
+            <!-- Họa tiết trang trí góc thiệp -->
+            <div class="absolute top-3 left-4 text-pink-300 text-xl select-none">🌸</div>
+            <div class="absolute top-3 right-4 text-amber-300 text-xl select-none">✨</div>
+
+            <!-- Nội dung lời chúc chính xác theo yêu cầu -->
+            <div class="text-center space-y-4">
+                <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-pink-100 text-pink-500 text-2xl mb-1 shadow-inner">
+                    🎁
+                </div>
+                <h2 class="font-handwriting text-3xl sm:text-4xl text-pink-500">
+                    Gửi Ngọc Tuổi 18
+                </h2>
+                
+                <div class="bg-gradient-to-br from-pink-50 to-amber-50/70 p-5 sm:p-6 rounded-2xl border border-pink-100 shadow-sm">
+                    <p id="wish-message" class="text-gray-800 text-base sm:text-lg md:text-xl font-semibold leading-relaxed">
+                        “Happy Birthday Ngọc! 🎉 Chúc Ngọc bước sang tuổi 18 thật rực rỡ, học thật giỏi, luôn xinh đẹp, gặt hái nhiều thành công trên con đường mình chọn và hôm nay nhận được thật nhiều quà nhe!!! ❤️🥳🥳”
+                    </p>
+                </div>
+            </div>
+
+            <!-- Đường phân cách nhẹ nhàng -->
+            <div class="my-6 flex items-center justify-center gap-3">
+                <span class="h-px bg-pink-200 flex-1"></span>
+                <span class="text-pink-400 text-sm">💌</span>
+                <span class="h-px bg-pink-200 flex-1"></span>
+            </div>
+
+            <!-- Khu vực Gửi lời cảm ơn -->
+            <div id="reply-form-container" class="space-y-4">
+                <label for="thank-you-input" class="block text-center text-sm sm:text-base font-semibold text-pink-700">
+                    Nhắn gửi đôi lời lại cho Phúc nhé ✨
+                </label>
+
+                <textarea 
+                    id="thank-you-input" 
+                    rows="3" 
+                    class="w-full rounded-2xl border-2 border-pink-200 bg-white/95 p-4 text-gray-800 placeholder-pink-300 focus:border-pink-400 focus:outline-none focus:ring-4 focus:ring-pink-100 transition-all resize-none text-sm sm:text-base"
+                    placeholder="Nhập lời cảm ơn hoặc điều ước của Ngọc ở đây nha..."
+                ></textarea>
+
+                <!-- Thông báo lỗi nhỏ nếu chưa nhập gì -->
+                <p id="error-msg" class="hidden text-center text-rose-500 text-xs sm:text-sm font-medium">
+                    Ngọc ơi, hãy viết vài dòng trước khi gửi nha! 🥺
+                </p>
+
+                <div class="flex justify-center">
+                    <button 
+                        id="send-btn" 
+                        type="button"
+                        class="btn-pulse w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-pink-500 to-rose-400 hover:from-pink-600 hover:to-rose-500 text-white font-bold text-base shadow-lg shadow-pink-200 hover:shadow-pink-300 transform active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    >
+                        <span>Gửi lời cảm ơn 💌</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Khung Kỷ Niệm hiển thị sau khi Ngọc bấm gửi -->
+            <div id="sent-confirmation" class="hidden space-y-4 animate-fade-in">
+                <div class="bg-emerald-50 border border-emerald-200 text-emerald-700 px-4 py-3 rounded-2xl text-center text-sm sm:text-base font-semibold flex items-center justify-center gap-2 shadow-sm">
+                    <span>🎉</span>
+                    <span id="sent-status-text">Đã gửi lời nhắn đáng yêu của Ngọc thành công!</span>
+                </div>
+
+                <!-- Nút hành động: Viết lại -->
+                <div class="flex items-center justify-center pt-1">
+                    <button 
+                        id="edit-btn" 
+            <!-- Khung xác nhận hiển thị sau khi Ngọc bấm gửi thành công -->
+            <div id="sent-confirmation" class="hidden space-y-3 animate-fade-in">
+                <div class="bg-emerald-50 border border-emerald-200 text-emerald-700 px-5 py-4 rounded-2xl text-center text-sm sm:text-base font-semibold flex items-center justify-center gap-2 shadow-sm">
+                    <span>🎉</span>
+                    <span id="sent-status-text">Đã gửi lời cảm ơn đến Phúc thành công!</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Toast Thông báo nhỏ ở góc dưới -->
+    <div id="toast" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 translate-y-20 opacity-0 transition-all duration-300 z-50 bg-gray-900/90 text-white px-5 py-3 rounded-full text-sm font-medium shadow-xl flex items-center gap-2 pointer-events-none">
+        <span>✅</span>
+        <span id="toast-message">Đã gửi lời cảm ơn!</span>
+    </div>
+
+    <!-- Nhạc nền từ file nhạc.mp3 -->
+    <audio id="bg-music" src="HappyBirthday.mp3" loop preload="auto"></audio>
+
+    <script>
+        // ==========================================
+        // 1. TRANG TRÍ NỀN TRƯỚC & SAU KHI MỞ BÁNH
+        // ==========================================
+        function createBackgroundDecorations() {
+            const preClickLayer = document.getElementById('pre-click-decorations');
+            const partyLayer = document.getElementById('background-decorations');
+            if (!preClickLayer || !partyLayer) return;
+
+            preClickLayer.innerHTML = '';
+            partyLayer.innerHTML = '';
+
+            // Dải cờ tam giác nhẹ nhàng ở mép trên lúc chưa mở bánh
+            const preBunting = document.createElement('div');
+            preBunting.className = 'bunting-row';
+            const preColors = ['#f9a8d4', '#fde68a', '#fbcfe8', '#fed7aa', '#f5d0fe'];
+            for (let i = 0; i < 16; i++) {
+                const flag = document.createElement('div');
+                flag.className = 'bunting-flag';
+                flag.style.borderTopColor = preColors[i % preColors.length];
+                flag.style.opacity = '0.55';
+                flag.style.animationDelay = `${(i % 5) * 0.25}s`;
+                preBunting.appendChild(flag);
+            }
+            preClickLayer.appendChild(preBunting);
+
+            // Các biểu tượng bí ẩn trôi nhẹ trước khi nhấn vào bánh kem
+            const mysteryIcons = ['❓', '🌙', '⭐', '✨', '❔', '🎀', '💫'];
+            for (let i = 0; i < 14; i++) {
+                const item = document.createElement('div');
+                item.className = 'mystery-item select-none';
+                item.textContent = mysteryIcons[i % mysteryIcons.length];
+                item.style.left = `${(i * 7.3 + 4) % 94}%`;
+                item.style.top = `${(i * 13.7 + 12) % 82}%`;
+                item.style.fontSize = `${18 + (i % 3) * 6}px`;
+                item.style.opacity = `${0.28 + (i % 4) * 0.1}`;
+                item.style.animationDuration = `${3.8 + (i % 4) * 0.9}s`;
+                item.style.animationDelay = `${(i % 5) * 0.4}s`;
+                preClickLayer.appendChild(item);
+            }
+
+            // Dải cờ tiệc rực rỡ sau khi nhấn vào bánh kem
+            const partyBunting = document.createElement('div');
+            partyBunting.className = 'bunting-row';
+            const partyColors = ['#fb7185', '#fbbf24', '#f472b6', '#34d399', '#60a5fa', '#a78bfa'];
+            for (let i = 0; i < 18; i++) {
+                const flag = document.createElement('div');
+                flag.className = 'bunting-flag';
+                flag.style.borderTopColor = partyColors[i % partyColors.length];
+                flag.style.opacity = '0.88';
+                flag.style.animationDelay = `${(i % 6) * 0.2}s`;
+                partyBunting.appendChild(flag);
+            }
+            partyLayer.appendChild(partyBunting);
+
+            // Dải ruy băng lượn nhẹ hai bên
+            const ribbonEmojis = ['🎀', '🎊', '🎉', '💝', '🌸', '🥳'];
+            for (let i = 0; i < 10; i++) {
+                const ribbon = document.createElement('div');
+                ribbon.className = 'party-ribbon select-none';
+                ribbon.textContent = ribbonEmojis[i % ribbonEmojis.length];
+                ribbon.style.left = i % 2 === 0 ? `${3 + (i * 4) % 18}%` : `${78 + (i * 5) % 18}%`;
+                ribbon.style.top = `${14 + (i * 9) % 72}%`;
+                ribbon.style.fontSize = `${22 + (i % 3) * 6}px`;
+                ribbon.style.opacity = '0.75';
+                ribbon.style.animationDuration = `${4.2 + (i % 3) * 0.8}s`;
+                ribbon.style.animationDelay = `${(i % 4) * 0.35}s`;
+                partyLayer.appendChild(ribbon);
+            }
+
+            // Bong bóng bay lên ở chế độ tiệc
+            const balloonColors = ['#f472b6', '#fbbf24', '#fb7185', '#c084fc', '#38bdf8'];
+            for (let i = 0; i < 10; i++) {
+                const balloon = document.createElement('div');
+                balloon.className = 'bg-balloon select-none';
+                const color = balloonColors[i % balloonColors.length];
+                balloon.innerHTML = `
+                    <svg width="42" height="54" viewBox="0 0 42 54">
+                        <ellipse cx="21" cy="20" rx="17" ry="19" fill="${color}" fill-opacity="0.72" />
+                        <polygon points="21,39 17,44 25,44" fill="${color}" fill-opacity="0.8" />
+                        <path d="M 21 44 Q 17 49 21 54" stroke="${color}" stroke-width="1.5" fill="none" stroke-opacity="0.7" />
+                    </svg>
+                `;
+                balloon.style.left = `${(i * 10 + 3) % 92}%`;
+                balloon.style.animationDuration = `${9 + (i % 5) * 2}s`;
+                balloon.style.animationDelay = `${(i % 6) * 1.1}s`;
+                partyLayer.appendChild(balloon);
+            }
+
+            // Các hạt lấp lánh (sparkles) rải khắp nền
+            for (let i = 0; i < 16; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle select-none text-amber-300';
+                sparkle.textContent = i % 2 === 0 ? '✦' : '✧';
+                sparkle.style.left = `${(i * 6.5 + 2) % 96}%`;
+                sparkle.style.top = `${(i * 11.3 + 6) % 88}%`;
+                sparkle.style.fontSize = `${12 + (i % 3) * 5}px`;
+                sparkle.style.animationDuration = `${2.2 + (i % 4) * 0.7}s`;
+                sparkle.style.animationDelay = `${(i % 5) * 0.3}s`;
+                partyLayer.appendChild(sparkle);
+            }
+        }
+
+        // ==========================================
+        // 2. ĐIỀU KHIỂN NHẠC NỀN (nhạc.mp3)
+        // ==========================================
+        let isMuted = false;
+        let isMusicPlaying = false;
+
+        function startBackgroundMusic() {
+            const bgMusic = document.getElementById('bg-music');
+            if (!bgMusic || isMuted) return;
+            bgMusic.volume = 0.65;
+            const playPromise = bgMusic.play();
+            if (playPromise && typeof playPromise.catch === 'function') {
+                playPromise.catch(() => {
+                    // Trình duyệt có thể chặn autoplay nếu thiếu tương tác hoặc chưa có file nhạc.mp3
+                });
+            }
+        }
+
+        function pauseBackgroundMusic() {
+            const bgMusic = document.getElementById('bg-music');
+            if (!bgMusic) return;
+            bgMusic.pause();
+        }
+
+        // ==========================================
+        // 3. HIỆU ỨNG PHÁO GIẤY & TRÁI TIM (CONFETTI)
+        // ==========================================
+        const confettiCanvas = document.getElementById('confetti-canvas');
+        const confettiCtx = confettiCanvas ? confettiCanvas.getContext('2d') : null;
+        let confettiParticles = [];
+        let confettiAnimationId = null;
+
+        function resizeConfettiCanvas() {
+            if (!confettiCanvas) return;
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        }
+        resizeConfettiCanvas();
+        window.addEventListener('resize', resizeConfettiCanvas);
+
+        function drawHeart(ctx, x, y, size, color, rotation) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(rotation);
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            const topCurveHeight = size * 0.3;
+            ctx.moveTo(0, topCurveHeight);
+            ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topCurveHeight);
+            ctx.bezierCurveTo(-size / 2, (size + topCurveHeight) / 2, 0, (size + topCurveHeight) / 1.2, 0, size);
+            ctx.bezierCurveTo(0, (size + topCurveHeight) / 1.2, size / 2, (size + topCurveHeight) / 2, size / 2, topCurveHeight);
+            ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, topCurveHeight);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function launchConfetti() {
+            if (!confettiCanvas || !confettiCtx) return;
+            resizeConfettiCanvas();
+
+            const colors = ['#f472b6', '#fb7185', '#fbbf24', '#34d399', '#60a5fa', '#c084fc'];
+            for (let i = 0; i < 110; i++) {
+                const isHeart = i % 4 === 0;
+                confettiParticles.push({
+                    x: Math.random() * confettiCanvas.width,
+                    y: -20 - Math.random() * 140,
+                    size: isHeart ? 12 + Math.random() * 8 : 6 + Math.random() * 6,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    vx: (Math.random() - 0.5) * 4,
+                    vy: 2 + Math.random() * 4.5,
+                    rotation: Math.random() * Math.PI * 2,
+                    vRot: (Math.random() - 0.5) * 0.14,
+                    isHeart
+                });
+            }
+
+            if (!confettiAnimationId) {
+                animateConfetti();
+            }
+        }
+
+        function animateConfetti() {
+            if (!confettiCanvas || !confettiCtx) return;
+            confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+
+            confettiParticles.forEach((p) => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.rotation += p.vRot;
+                p.vx += Math.sin(p.y * 0.02) * 0.04;
+
+                if (p.isHeart) {
+                    drawHeart(confettiCtx, p.x, p.y, p.size, p.color, p.rotation);
+                } else {
+                    confettiCtx.save();
+                    confettiCtx.translate(p.x, p.y);
+                    confettiCtx.rotate(p.rotation);
+                    confettiCtx.fillStyle = p.color;
+                    confettiCtx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+                    confettiCtx.restore();
+                }
+            });
+
+            confettiParticles = confettiParticles.filter((p) => p.y < confettiCanvas.height + 40);
+
+            if (confettiParticles.length > 0) {
+                confettiAnimationId = requestAnimationFrame(animateConfetti);
+            } else {
+                confettiAnimationId = null;
+                confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            }
+        }
+
+        // ==========================================
+        // 4. HIỂN THỊ THÔNG BÁO TOAST & GỬI LỜI NHẮN
+        // ==========================================
+        let toastTimeout = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            if (!toast || !toastMsg) return;
+
+            toastMsg.textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2800);
+        }
+
+        // Cấu hình tùy chọn endpoint nhận lời nhắn tự động (nếu có dùng dịch vụ form)
+        const THANK_YOU_ENDPOINT = '';
+
+        async function submitThankYouMessage(message) {
+            if (!THANK_YOU_ENDPOINT) {
+                return { ok: true };
+            }
+
+            try {
+                const response = await fetch(THANK_YOU_ENDPOINT, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        recipient: 'Ngọc (18 tuổi)',
+                        message,
+                        sentAt: new Date().toISOString()
+                    })
+                });
+                return { ok: response.ok };
+            } catch (err) {
+                // Vẫn hiển thị phản hồi thân thiện cho người dùng để không bị gián đoạn trải nghiệm
+                return { ok: true };
+            }
+        }
+
+        // ==========================================
+        // 6. KỊCH BẢN MỞ ĐẦU & SỰ KIỆN TƯƠNG TÁC CHÍNH
+        // ==========================================
+        window.addEventListener('DOMContentLoaded', () => {
+            createBackgroundDecorations();
+
+            const badge = document.getElementById('special-badge');
+            const text1 = document.getElementById('intro-text-1');
+            const text2 = document.getElementById('intro-text-2');
+            const cakeWrapper = document.getElementById('cake-wrapper');
+
+            // Bước 1: Hiện dòng chữ "Hôm nay là ngày gì vậy ta!"
+            setTimeout(() => {
+                badge.classList.remove('opacity-0');
+                text1.classList.remove('opacity-0', 'translate-y-3');
+            }, 300);
+
+            // Bước 2: Ẩn câu 1 và hiện câu 2 "Ngọc đoán thử xem?"
+            setTimeout(() => {
+                text1.classList.add('opacity-0', '-translate-y-3');
+                setTimeout(() => {
+                    text1.classList.add('hidden');
+                    text2.classList.remove('hidden');
+                    // Trigger reflow để hiệu ứng transition mượt mà
+                    void text2.offsetWidth;
+                    text2.classList.remove('opacity-0', 'translate-y-3');
+                }, 450);
+            }, 2800);
+
+            // Bước 3: Hiện chiếc bánh kem và dòng gợi ý click
+            setTimeout(() => {
+                cakeWrapper.classList.add('visible');
+            }, 4400);
+
+            // Nút bật/tắt âm thanh
+            const muteToggleBtn = document.getElementById('mute-toggle-btn');
+            const muteIcon = document.getElementById('mute-icon');
+            muteToggleBtn.addEventListener('click', () => {
+                isMuted = !isMuted;
+                muteIcon.textContent = isMuted ? '🔇' : '🔊';
+                
+                if (isMuted) {
+                    pauseBackgroundMusic();
+                } else if (isMusicPlaying) {
+                    startBackgroundMusic();
+                }
+                showToast(isMuted ? 'Đã tắt âm thanh 🔇' : 'Đã bật âm thanh 🔊');
+            });
+
+            const cake = document.getElementById('birthday-cake');
+            const instructionText = document.getElementById('instruction-text');
+            const greetingCard = document.getElementById('greeting-card');
+            let isOpened = false;
+
+            function handleOpenSurprise() {
+                if (isOpened) {
+                    launchConfetti();
+                    return;
+                }
+                isOpened = true;
+                isMusicPlaying = true;
+
+                // 1. Thổi tắt nến & bốc khói
+                document.querySelectorAll('.candle-flame').forEach(f => f.classList.add('blown-out'));
+                document.querySelectorAll('.smoke-puff').forEach(s => s.classList.add('active'));
+
+                // Kích hoạt không gian tiệc rực rỡ phía sau
+                document.body.classList.add('party-mode');
+
+                // 2. Bắn pháo giấy & phát nhạc nền (nhạc.mp3)
+                launchConfetti();
+                startBackgroundMusic();
+
+                // 3. Thu nhỏ bánh kem & ẩn dòng hướng dẫn
+                cake.classList.add('opened');
+                instructionText.style.opacity = '0';
+                setTimeout(() => {
+                    instructionText.style.display = 'none';
+                }, 300);
+
+                // 4. Cập nhật huy hiệu & tiêu đề thành sinh nhật tuổi 18, rồi mở thiệp
+                if (badge) {
+                    badge.textContent = '🎂 Chúc Mừng Sinh Nhật Tuổi 18 🎂';
+                }
+                if (text2) {
+                    text2.textContent = 'Happy 18th Birthday, Ngọc!';
+                }
+                if (text1) {
+                    text1.classList.add('hidden');
+                }
+                if (text2) {
+                    text2.classList.remove('hidden', 'opacity-0', 'translate-y-3');
+                }
+
+                setTimeout(() => {
+                    greetingCard.classList.add('show');
+                }, 350);
+            }
+
+            cake.addEventListener('click', handleOpenSurprise);
+            cake.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    handleOpenSurprise();
+                }
+            });
+
+            // ==========================================
+            // 7. XỬ LÝ KHUNG GỬI LỜI CẢM ƠN QUA FORMSPREE
+            // ==========================================
+            const FORMSPREE_ENDPOINT = 'https://formspree.io/f/maeogwzp';
+
+            const thankYouInput = document.getElementById('thank-you-input');
+            const sendBtn = document.getElementById('send-btn');
+            const errorMsg = document.getElementById('error-msg');
+            const replyFormContainer = document.getElementById('reply-form-container');
+            const sentConfirmation = document.getElementById('sent-confirmation');
+            const sentStatusText = document.getElementById('sent-status-text');
+
+            async function sendThankYouToFormspree(senderName, message) {
+                if (!FORMSPREE_ENDPOINT || FORMSPREE_ENDPOINT.includes('YOUR_FORM_ID')) {
+                    return { ok: true, demoMode: true };
+                }
+
+                const response = await fetch(FORMSPREE_ENDPOINT, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        sender: senderName || 'Ngọc',
+                        message: message,
+                        subject: `Lời cảm ơn sinh nhật 18 tuổi từ ${senderName || 'Ngọc'} 💖`
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error('Formspree response was not ok');
+                }
+
+                return { ok: true, demoMode: false };
+            }
+
+            sendBtn.addEventListener('click', async () => {
+                const senderName = 'Ngọc';
+                const message = thankYouInput.value.trim();
+                if (!message) {
+                    errorMsg.textContent = 'Ngọc ơi, hãy viết vài dòng trước khi gửi nha! 🥺';
+                    errorMsg.classList.remove('hidden');
+                    thankYouInput.focus();
+                    return;
+                }
+
+                errorMsg.classList.add('hidden');
+                const originalBtnHtml = sendBtn.innerHTML;
+                sendBtn.disabled = true;
+                sendBtn.innerHTML = '<span>Đang gửi... ⏳</span>';
+
+                try {
+                    const result = await sendThankYouToFormspree(senderName, message);
+                    thankYouInput.value = '';
+                    replyFormContainer.classList.add('hidden');
+                    sentConfirmation.classList.remove('hidden');
+
+                    if (result.demoMode) {
+                        sentStatusText.textContent = 'Đã chạy thử gửi (hãy điền Formspree ID để gửi tự động)!';
+                        showToast('Chưa gắn Form ID nên mới chạy xem trước nhé ✨');
+                    } else {
+                        sentStatusText.textContent = 'Phúc nhận được lời cảm ơn gòi nhe!!';
+                        showToast('Đã gửi lời cảm ơn thành công! 💖');
+                    }
+
+                    launchConfetti();
+                } catch (err) {
+                    errorMsg.textContent = 'Gửi chưa thành công, Ngọc thử bấm gửi lại một lần nữa nha! 🥺';
+                    errorMsg.classList.remove('hidden');
+                    showToast('Có lỗi mạng khi gửi lời nhắn 🥺');
+                } finally {
+                    sendBtn.disabled = false;
+                    sendBtn.innerHTML = originalBtnHtml;
+                }
+            });
+
+            thankYouInput.addEventListener('input', () => {
+                if (thankYouInput.value.trim()) {
+                    errorMsg.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
